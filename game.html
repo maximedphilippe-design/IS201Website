@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bouldering Joke Generator</title>
+  <link rel="stylesheet" href="css/gamestyles.css">
+</head>
+<body>
+  <main class="card">
+    <span class="tag">Bouldering • Rock Climbing • Joke Generator</span>
+    <h1>Send it for a laugh</h1>
+    <p>Click the button to generate a climbing joke.</p>
+    <div id="joke" class="joke">Ready to chalk up a joke?</div>
+    <div class="buttons">
+      <button id="newJoke">New Joke</button>
+      <button id="copyJoke">Copy Joke</button>
+    </div>
+  </main>
+
+  <script>
+    const jokes = [
+      "Why did the climber bring a ladder to the bouldering gym? Because they wanted to reach new heights without commitment.",
+      "I tried to tell a bouldering joke, but it didn’t stick — I guess I need better beta.",
+      "Why was the climber so calm? They knew how to let go of the little holds in life.",
+      "My favorite type of rock is the kind that lets me pretend I’m athletic.",
+      "What do you call a climber who never falls? Suspicious.",
+      "The boulder problem asked for trust issues, and I said, ‘That’s my specialty.’",
+      "Why did the chalk bag get promoted? It really helped the team grip the situation.",
+      "I climbed so badly today that even the crash pad asked for a break.",
+      "What do climbers and comedians have in common? Timing, balance, and a fear of bombing.",
+      "I love bouldering because it’s the only place where getting stumped is part of the sport."
+    ];
+
+    const jokeEl = document.getElementById('joke');
+    const newJokeBtn = document.getElementById('newJoke');
+    const copyJokeBtn = document.getElementById('copyJoke');
+
+    function generateJoke() {
+      const randomIndex = Math.floor(Math.random() * jokes.length);
+      jokeEl.textContent = jokes[randomIndex];
+    }
+
+    newJokeBtn.addEventListener('click', generateJoke);
+
+    copyJokeBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(jokeEl.textContent);
+        copyJokeBtn.textContent = 'Copied!';
+        setTimeout(() => copyJokeBtn.textContent = 'Copy Joke', 1200);
+      } catch (error) {
+        alert('Copy failed. Please select the joke and copy it manually.');
+      }
+    });
+
+    generateJoke();
+  </script>
+</body>
+</html>
